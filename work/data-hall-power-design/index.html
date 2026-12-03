@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault-tolerant power for a 1 MW data hall, a case study by Paarth Patodia</title>
+<meta name="description" content="Fault-tolerant power for a 1 MW data hall: a preliminary 2N electrical design with one-line drawings, Excel sizing schedules, pandapower load-flow and IEC 60909 fault studies, and a one-second outage simulation. Independent design study by Paarth Patodia.">
+<meta name="author" content="Paarth Patodia">
+<meta name="theme-color" content="#F4F4F1">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://paarthpatodia.github.io/work/data-hall-power-design/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paarth Patodia">
+<meta property="og:title" content="Fault-tolerant power for a 1 MW data hall">
+<meta property="og:description" content="Fault-tolerant power for a 1 MW data hall: a preliminary 2N electrical design with one-line drawings, Excel sizing schedules, pandapower load-flow and IEC 60909 fault studies, and a one-second outage simulation. Independent design study by Paarth Patodia.">
+<meta property="og:url" content="https://paarthpatodia.github.io/work/data-hall-power-design/">
+<meta property="og:image" content="https://paarthpatodia.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paarth Patodia, electrical engineering student at UMass Amherst: power systems, battery modelling and embedded hardware.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23F4F4F1'/%3E%3Cpath d='M4 11h5l2 12 4-7 5-3 6-1' fill='none' stroke='%2317191D' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='12' r='3.4' fill='%230B6E55'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-200-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B9BDB6" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0.5 L9.5 5 L0 9.5 z" fill="#17191D"/>
+    </marker>
+    <marker id="arrowhead-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0.5 L9.5 5 L0 9.5 z" fill="#6B727A"/>
+    </marker>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Paarth Patodia, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M3 11h5l2 12 4-7 5-3 7-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="12" r="3.4" fill="#0B6E55"/></svg>
+      <span>Paarth Patodia</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <nav id="site-menu" class="menu" aria-label="Site">
+      <ul class="menu-list" role="list">
+        <li><a href="../../#work" aria-current="page">Work</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small menu-resume" href="../../assets/Paarth_Patodia_EE_Resume.pdf" download>Résumé (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+
+<header class="case-head container">
+  <ol class="crumbs" role="list"><li><a href="../../">Home</a></li><li><a href="../../#work">Work</a></li><li>Fault-tolerant power for a 1 MW data hall</li></ol>
+  <h1>Fault-tolerant power for a 1 MW data hall</h1>
+  <p class="standfirst">How do you keep a 1 MW data hall powered and cooled when a utility feed or a piece of equipment fails? A preliminary 2N electrical design that answers it, from two 13.8 kV utility services down to 40 dual-corded 25 kW racks, checked with sizing schedules, a load-flow and fault study, and an outage simulation.</p>
+  <dl class="case-meta">
+    <div><dt>Role</dt><dd>Sole author. Independent design study, November to December 2026.</dd></div>
+    <div><dt>Site</dt><dd>Hypothetical site in Amherst, MA. Equipment sized from manufacturer data (Caterpillar, Carrier, Vertiv, Eaton, EnerSys).</dd></div>
+    <div><dt>Deliverables</dt><dd>Three-sheet one-line set (DWG/DXF and PDF), Excel sizing schedules, a seven-page design report, study and simulation code.</dd></div>
+    <div><dt>Tools</dt><dd>AutoCAD, Python, pandapower, ezdxf, Excel, pytest with CI</dd></div>
+  </dl>
+  <div class="case-actions">
+    <a class="btn btn-primary btn-small" href="https://github.com/PaarthPatodia/2n-data-hall-electrical-design">Repository on GitHub</a>
+    <a class="btn btn-secondary btn-small" href="https://github.com/PaarthPatodia/2n-data-hall-electrical-design/blob/main/report/Design_Report.pdf">Design report (PDF)</a>
+    <a class="btn btn-secondary btn-small" href="https://github.com/PaarthPatodia/2n-data-hall-electrical-design/blob/main/drawings/One_Line_Set.pdf">One-line set (PDF)</a>
+  </div>
+</header>
+
+<div class="container">
+  <section class="key-result" aria-labelledby="kr-h">
+    <h2 id="kr-h">Key results</h2>
+    <div class="kr-text">
+      <p>With one utility path out, the surviving path carries the full 1 MW IT load inside voltage and loading limits. The worst 480 V fault stays below the proposed equipment rating at every bus. And the outage simulation shows exactly when chilled-water storage runs out if the chillers restart late, which makes chiller restart time a design input rather than a detail.</p>
+    </div>
+    <div class="kr-table">
+      <dl class="work-facts">
+        <div><dt>Load flow</dt><dd>Full 1 MW served with one utility path out: minimum bus voltage <span class="num">0.966 p.u.</span>, peak branch loading <span class="num">91.1 %</span>.</dd></div>
+        <div><dt>Fault duty</dt><dd>Peak 480 V duty <span class="num">55.9 kA</span> including motor contribution, against a proposed <span class="num">65 kA</span> rating. IEC 60909, cross-checked by hand.</dd></div>
+        <div><dt>Ride-through</dt><dd>10 minutes of full-load UPS ride-through at battery end of life: <span class="num">169.2 kWh</span> usable AC per IT bank, <span class="num">21.7 kWh</span> per mechanical bank.</dd></div>
+        <div><dt>Outage</dt><dd>Eight scenarios at one-second steps. With delayed chiller restart, storage runs out at <span class="num">614 s</span>, leaving <span class="num">48.4 kWh</span> of unmet cooling.</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<div class="container case-body">
+  <nav class="case-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol role="list">
+      <li><a href="#architecture">The 2N architecture</a></li>
+      <li><a href="#sizing">Sizing schedules</a></li>
+      <li><a href="#loadflow">Load flow</a></li>
+      <li><a href="#fault">Short-circuit study</a></li>
+      <li><a href="#outage">Outage simulation</a></li>
+      <li><a href="#repro">Reproducing the results</a></li>
+      <li><a href="#links">Related work</a></li>
+    </ol>
+  </nav>
+
+  <div class="case-main">
+
+    <section id="architecture" class="case-section" aria-labelledby="architecture-h">
+      <h2 id="architecture-h">The 2N architecture</h2>
+      <div class="prose">
+        <p>The hall has two complete electrical paths, A and B. Each starts at its own 13.8 kV utility service and runs through a 2,500 kVA 13.8 kV to 480Y/277 V transformer, an open-transition main transfer switch and a 480 V switchboard. The A and B load buses have no tie, so each path is sized to carry the whole hall on its own. Every rack is dual-corded, with one cord on each path.</p>
+        <p>Standby power is three 1,250 kW diesel sets on a sectionalized 4,000 A generator bus (sections GA and GB) with a normally closed tie and bus-differential (87B) protection on each section. G1 is fixed to GA and G2 to GB; the spare, G3, can be switched to either section through a key interlock, and at most two sets run in parallel. That is the N+1: two sets carry the recovery peak, the third covers a failed machine or a faulted bus section.</p>
+      </div>
+      <figure class="figure">
+        <a class="diagram-link" href="../../assets/figures/one-line-e101-sources-2720.jpg" aria-label="Open sheet E-101 at full size">
+<picture>
+          <source type="image/webp" srcset="../../assets/figures/one-line-e101-sources-1360.webp 1360w, ../../assets/figures/one-line-e101-sources-2720.webp 2720w" sizes="(max-width: 1240px) 100vw, 900px">
+          <img src="../../assets/figures/one-line-e101-sources-1360.jpg" srcset="../../assets/figures/one-line-e101-sources-1360.jpg 1360w, ../../assets/figures/one-line-e101-sources-2720.jpg 2720w" sizes="(max-width: 1240px) 100vw, 900px" width="1360" height="880" alt="One-line diagram sheet E-101. Utility services A and B at 13.8 kV each feed a vacuum circuit breaker, a 2,500 kVA delta-wye transformer and a 4,000 A secondary main into an open-transition main transfer switch. Generators G1, G2 and spare G3 connect to the sectionalized 480 V generator bus GA and GB, joined by a normally closed 4,000 A tie, with 87B lockout relays on each section. Generator feeders GF-A and GF-B supply the emergency inputs of the two transfer switches, which feed switchboards SWBD-A and SWBD-B. A design-loads table lists IT load 1,000 kW, generator recovery peak 2,012.9 kW and fuel endurance of 24.6 hours at peak." loading="lazy" decoding="async">
+        </picture>
+        </a>
+        <figcaption class="caption"><span class="fignum">Fig. 1.</span> <span class="what">Sheet E-101: normal and standby sources down to the A and B 480 V switchboards. Select the drawing to open it at full resolution.</span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>Below the switchboards, each path has a 1,250 kVA double-conversion UPS and four 300 kVA PDUs, each PDU serving ten racks on 50 A three-pole branches. Cooling is designed to survive the same outage: the chiller compressors stay off batteries, while two 160 kVA mechanical UPS units carry the room fans, pumps and controls, and a 42 m³ chilled-water tank (about 217 kWh usable) bridges the time it takes the compressors to restart on generator power.</p>
+      </div>
+      <figure class="figure">
+        <a class="diagram-link" href="../../assets/figures/one-line-e102-distribution-2720.jpg" aria-label="Open sheet E-102 at full size">
+<picture>
+          <source type="image/webp" srcset="../../assets/figures/one-line-e102-distribution-1360.webp 1360w, ../../assets/figures/one-line-e102-distribution-2720.webp 2720w" sizes="(max-width: 1240px) 100vw, 900px">
+          <img src="../../assets/figures/one-line-e102-distribution-1360.jpg" srcset="../../assets/figures/one-line-e102-distribution-1360.jpg 1360w, ../../assets/figures/one-line-e102-distribution-2720.jpg 2720w" sizes="(max-width: 1240px) 100vw, 900px" width="1360" height="880" alt="One-line diagram sheet E-102. Each switchboard feeds a 1,250 kVA double-conversion UPS with static bypass, which feeds four 300 kVA PDUs and their rack branch circuits; dual-corded racks take one cord from each path. The sheet also shows the cooling plant: chillers and primary pumps on local two-input transfer switches, and mechanical UPS units MU-A and MU-B feeding room cooling units, secondary pumps and controls through local transfer switches." loading="lazy" decoding="async">
+        </picture>
+        </a>
+        <figcaption class="caption"><span class="fignum">Fig. 2.</span> <span class="what">Sheet E-102: UPS, rack distribution and the cooling loads that ride through on mechanical UPS.</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="sizing" class="case-section" aria-labelledby="sizing-h">
+      <h2 id="sizing-h">Sizing schedules</h2>
+      <div class="prose">
+        <p>A formula-driven Excel workbook holds the load, transformer, feeder, breaker, fault and fuel schedules, and the shared design constants live in one Python module, <code>design/basis.py</code>, that the studies and the simulation import. The headline loads it produces:</p>
+      </div>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Quantity</th><th scope="col" class="num">Value</th></tr></thead>
+          <tbody>
+            <tr><td>IT load, 40 racks × 25 kW</td><td class="num">1,000 kW</td></tr>
+            <tr><td>IT UPS input, one path carrying all</td><td class="num">1,048.6 kW</td></tr>
+            <tr><td>Essential load, two chillers running</td><td class="num">1,694.2 kW</td></tr>
+            <tr><td>Generator recovery peak (third chiller plus battery charging)</td><td class="num">2,012.9 kW / 2,690 A</td></tr>
+            <tr><td>Two running sets, nameplate</td><td class="num">2,500 kW</td></tr>
+            <tr><td>Utility peak, per service</td><td class="num">2,037.9 kW</td></tr>
+            <tr><td>Fuel, 15,000 L gross at 90 % usable</td><td class="num">24.6 h at peak</td></tr>
+          </tbody>
+          <caption>From the design-loads table on sheet E-101. The recovery peak loads each of two running sets to 80.5 %.</caption>
+        </table>
+      </div>
+      <div class="prose">
+        <p>Backup energy is sized for 10 minutes of full-load ride-through at battery end of life: <strong>169.2 kWh</strong> of usable AC energy per IT UPS bank and <strong>21.7 kWh</strong> per mechanical UPS bank. Each mechanical inverter is rated for the entire protected cooling duty, 130.4 kW, because it must carry both sides' share if the other unit is lost.</p>
+      </div>
+    </section>
+
+    <section id="loadflow" class="case-section" aria-labelledby="loadflow-h">
+      <h2 id="loadflow-h">Load flow</h2>
+      <div class="prose">
+        <p>I modelled the network in pandapower, from the utility and generator sources down to each rack bus, and solved five operating cases. Every case serves the full 1 MW of IT load. The worst is a utility path out during cooling recovery, when one path carries everything:</p>
+      </div>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Case</th><th scope="col" class="num">Source kW</th><th scope="col" class="num">Gen. loading</th><th scope="col" class="num">Min. bus V</th><th scope="col" class="num">Max. branch</th></tr></thead>
+          <tbody>
+            <tr><td>Utility, normal</td><td class="num">1,739.9</td><td class="num">–</td><td class="num">0.982 p.u.</td><td class="num">72.2 %</td></tr>
+            <tr><td class="rowhead">Utility A out, recovery</td><td class="num">2,082.0</td><td class="num">–</td><td class="num">0.966 p.u.</td><td class="num">91.1 %</td></tr>
+            <tr><td>Generators, recovery</td><td class="num">2,025.8</td><td class="num">81.0 %</td><td class="num">0.984 p.u.</td><td class="num">71.7 %</td></tr>
+            <tr><td>Generators, GA locked out</td><td class="num">2,039.5</td><td class="num">81.6 %</td><td class="num">0.966 p.u.</td><td class="num">91.1 %</td></tr>
+            <tr><td>One set after a trip, load shed</td><td class="num">1,211.5</td><td class="num">96.9 %</td><td class="num">0.984 p.u.</td><td class="num">44.9 %</td></tr>
+          </tbody>
+          <caption>From <code>study/results/load_flow_summary.csv</code>. Generator loading is per running set.</caption>
+        </table>
+      </div>
+    </section>
+
+    <section id="fault" class="case-section" aria-labelledby="fault-h">
+      <h2 id="fault-h">Short-circuit study</h2>
+      <div class="prose">
+        <p>The same model computes an IEC 60909 three-phase fault at every bus, for utility strengths of 100, 250 and 500 MVA and for the two-generator mode, then adds a motor-contribution allowance and screens each result against a candidate interrupting rating (65 kA at 480 V, 25 kA at 13.8 kV and 415 V). Every bus passes. The worst case is the 480 V transformer secondary on a 500 MVA utility: <strong>55.9 kA</strong> against 65 kA, a 14 % margin.</p>
+        <p>I cross-checked the solver by hand at four buses, with the IEC method and with a simplified ANSI/IEEE first-cycle method:</p>
+      </div>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Bus and case</th><th scope="col" class="num">pandapower</th><th scope="col" class="num">IEC by hand</th><th scope="col" class="num">ANSI-style</th><th scope="col" class="num">X/R</th></tr></thead>
+          <tbody>
+            <tr><td>13.8 kV utility A, 250 MVA</td><td class="num">10.46 kA</td><td class="num">10.46 kA</td><td class="num">10.46 kA</td><td class="num">10.0</td></tr>
+            <tr><td>480 V transformer A secondary, 250 MVA</td><td class="num">47.88 kA</td><td class="num">47.88 kA</td><td class="num">44.56 kA</td><td class="num">6.35</td></tr>
+            <tr><td>480 V main ATS A, 250 MVA</td><td class="num">46.34 kA</td><td class="num">46.34 kA</td><td class="num">43.10 kA</td><td class="num">5.76</td></tr>
+            <tr><td>480 V generator section GA, two sets</td><td class="num">27.28 kA</td><td class="num">27.28 kA</td><td class="num">25.03 kA</td><td class="num">20.0</td></tr>
+          </tbody>
+          <caption>From <code>study/results/hand_checks.csv</code>. The hand IEC calculation matches pandapower at every bus; at 480 V the IEC result runs 7 to 9 % above the ANSI-style figure.</caption>
+        </table>
+      </div>
+    </section>
+
+    <section id="outage" class="case-section" aria-labelledby="outage-h">
+      <h2 id="outage-h">Outage simulation</h2>
+      <div class="prose">
+        <p>Steady-state studies say whether the equipment is big enough; they do not say whether the hall stays cool while generators start and chillers restart. For that I wrote a one-second time-step simulation in Python that tracks generator state, transfer switches, UPS battery energy on each path, chiller and pump staging, and the chilled-water tank's energy balance.</p>
+        <p>In the nominal case the generators pick up the hall at 30 s, the compressors restart at 120 s and 195 s, and the tank never drops below 70 %. If the chillers restart late, at 690 s, the tank empties at 614 s and the room sees a 48.4 kWh thermal shortfall.</p>
+      </div>
+      <figure class="figure">
+        <svg class="fig fig-outage" viewBox="0 0 960 520" role="img" aria-labelledby="outage-title outage-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="outage-title">Generator load and chilled-water tank reserve in the first 1,200 seconds after a utility loss</title>
+<desc id="outage-desc">Two stacked panels from the one-second outage simulation of the 1 MW data hall. Top: generator output in kilowatts. Both cases pick up about 1,200 kW at 30 seconds; with nominal chiller restart the load steps up to a peak of about 2,013 kW, while with delayed chillers it stays near 1,200 kW until about 690 seconds. Bottom: chilled-water tank reserve. With nominal restart the tank bottoms out near 70 percent and refills by about 683 seconds; with delayed chillers it drains linearly to zero at 614 seconds, marked by a vertical line, causing a thermal shortfall.</desc>
+<line class="grid" x1="70" y1="200.0" x2="926" y2="200.0"/>
+<text class="tick" x="62" y="204.5" text-anchor="end">0</text>
+<line class="grid" x1="70" y1="159.1" x2="926" y2="159.1"/>
+<text class="tick" x="62" y="163.6" text-anchor="end">500</text>
+<line class="grid" x1="70" y1="118.2" x2="926" y2="118.2"/>
+<text class="tick" x="62" y="122.7" text-anchor="end">1,000</text>
+<line class="grid" x1="70" y1="77.3" x2="926" y2="77.3"/>
+<text class="tick" x="62" y="81.8" text-anchor="end">1,500</text>
+<line class="grid" x1="70" y1="36.4" x2="926" y2="36.4"/>
+<text class="tick" x="62" y="40.9" text-anchor="end">2,000</text>
+<line class="grid" x1="70" y1="440.0" x2="926" y2="440.0"/>
+<text class="tick" x="62" y="444.5" text-anchor="end">0</text>
+<line class="grid" x1="70" y1="395.0" x2="926" y2="395.0"/>
+<text class="tick" x="62" y="399.5" text-anchor="end">25</text>
+<line class="grid" x1="70" y1="350.0" x2="926" y2="350.0"/>
+<text class="tick" x="62" y="354.5" text-anchor="end">50</text>
+<line class="grid" x1="70" y1="305.0" x2="926" y2="305.0"/>
+<text class="tick" x="62" y="309.5" text-anchor="end">75</text>
+<line class="grid" x1="70" y1="260.0" x2="926" y2="260.0"/>
+<text class="tick" x="62" y="264.5" text-anchor="end">100</text>
+<line class="grid" x1="70.0" y1="20" x2="70.0" y2="200"/>
+<line class="grid" x1="70.0" y1="260" x2="70.0" y2="440"/>
+<text class="tick" x="70.0" y="462" text-anchor="middle">0</text>
+<line class="grid" x1="212.7" y1="20" x2="212.7" y2="200"/>
+<line class="grid" x1="212.7" y1="260" x2="212.7" y2="440"/>
+<text class="tick" x="212.7" y="462" text-anchor="middle">200</text>
+<line class="grid" x1="355.3" y1="20" x2="355.3" y2="200"/>
+<line class="grid" x1="355.3" y1="260" x2="355.3" y2="440"/>
+<text class="tick" x="355.3" y="462" text-anchor="middle">400</text>
+<line class="grid" x1="498.0" y1="20" x2="498.0" y2="200"/>
+<line class="grid" x1="498.0" y1="260" x2="498.0" y2="440"/>
+<text class="tick" x="498.0" y="462" text-anchor="middle">600</text>
+<line class="grid" x1="640.7" y1="20" x2="640.7" y2="200"/>
+<line class="grid" x1="640.7" y1="260" x2="640.7" y2="440"/>
+<text class="tick" x="640.7" y="462" text-anchor="middle">800</text>
+<line class="grid" x1="783.3" y1="20" x2="783.3" y2="200"/>
+<line class="grid" x1="783.3" y1="260" x2="783.3" y2="440"/>
+<text class="tick" x="783.3" y="462" text-anchor="middle">1000</text>
+<line class="grid" x1="926.0" y1="20" x2="926.0" y2="200"/>
+<line class="grid" x1="926.0" y1="260" x2="926.0" y2="440"/>
+<text class="tick" x="926.0" y="462" text-anchor="middle">1200</text>
+<path class="axis" d="M70 20 V200 H926"/>
+<path class="axis" d="M70 260 V440 H926"/>
+<text class="panel-label" x="80" y="36">Generator output (kW)</text>
+<text class="panel-label" x="80" y="428">Chilled-water tank reserve (%)</text>
+<line class="seg mark-614" x1="508.0" y1="260" x2="508.0" y2="440"/>
+<text class="seg mark-label" x="516.0" y="353.6">Tank empty, 614 s</text>
+<text class="axlabel" x="498" y="512" text-anchor="middle">Seconds after utility loss</text>
+<path class="series trace sim-late" pathLength="1" d="M70.0 200.0 L90.7 200.0 L97.8 101.3 L557.9 101.3 L561.5 100.9 L604.3 81.3 L615.0 81.0 L657.8 61.4 L668.5 61.4 L669.2 55.2 L700.6 54.9 L743.4 35.3 L906.0 35.3 L907.5 36.5 L926.0 36.5"/>
+<path class="series trace sim-nominal" pathLength="1" d="M70.0 200.0 L90.7 200.0 L97.8 101.3 L154.9 100.9 L197.7 81.3 L208.4 81.0 L251.2 61.4 L261.9 61.4 L262.6 55.2 L294.0 54.9 L336.8 35.3 L499.4 35.3 L500.9 36.5 L557.2 36.5 L557.9 56.5 L724.1 56.5 L725.6 61.4 L926.0 61.4"/>
+<path class="series trace sim-late" pathLength="1" d="M70.0 260.3 L508.0 440.0 L701.3 440.0 L721.3 438.9 L742.0 435.5 L926.0 394.9"/>
+<path class="series trace sim-nominal" pathLength="1" d="M70.0 260.3 L159.2 296.8 L188.4 305.9 L213.4 310.8 L231.2 312.8 L294.0 313.3 L314.0 312.2 L333.2 309.2 L556.5 260.0 L926.0 260.0"/>
+</svg>
+        <figcaption class="caption">
+          <span class="fignum">Fig. 3.</span> <span class="what">Generator output and chilled-water tank reserve in the first 1,200 s after a utility loss, redrawn from the simulation's per-second traces.</span>
+          <ul class="legend" role="list" aria-label="Legend"><li><i class="accent"></i>Nominal chiller restart</li><li><i class="muted-line"></i>Delayed chiller restart</li><li><i class="dashed"></i>Tank empty, delayed case</li></ul>
+        </figcaption>
+      </figure>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Case</th><th scope="col" class="num">Generator pickup</th><th scope="col" class="num">Minimum tank</th><th scope="col">Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>Utility loss, N+1 generators</td><td class="num">30 s</td><td class="num">70.4 %</td><td>Full IT and cooling</td></tr>
+            <tr><td>Chillers restart late</td><td class="num">30 s</td><td class="num">0 %</td><td>Thermal shortfall from 614 s</td></tr>
+            <tr><td>GA bus fault, spare to GB (and mirror case)</td><td class="num">80 s</td><td class="num">62.3 %</td><td>Full IT and cooling</td></tr>
+            <tr><td>GA bus fault, spare unavailable</td><td class="num">Inhibited</td><td class="num">0 %</td><td>Both UPS paths exhaust at 1,200 s</td></tr>
+            <tr><td>GA bus fault plus UPS-A output lost</td><td class="num">Inhibited</td><td class="num">2.4 %</td><td>Surviving UPS exhausts at 600 s</td></tr>
+            <tr><td>Running generator trips at 285 s</td><td class="num">30 s</td><td class="num">38.4 %</td><td>Fast shed, spare qualifies, full service kept</td></tr>
+            <tr><td>Generator trips during tank recharge</td><td class="num">30 s</td><td class="num">45.0 %</td><td>Fast shed, spare qualifies, full service kept</td></tr>
+          </tbody>
+          <caption>From <code>simulation/summary.csv</code>. The two double-contingency cases are run to show how long the batteries hold without generation.</caption>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The generator-trip cases test the protection logic as much as the capacity: a running set's breaker trip sheds the chiller compressors, primary pumps and UPS charging in the same step, leaving 1,206.9 kW on the surviving set while the spare qualifies and the compressors are restaged.</p>
+      </div>
+    </section>
+
+    <section id="repro" class="case-section" aria-labelledby="repro-h">
+      <h2 id="repro-h">Reproducing the results</h2>
+      <div class="prose">
+        <p>Every number on this page comes out of scripts in the repository, and pytest regression tests run in CI. A clean checkout reproduces the simulation traces and study results bit for bit. This is the simulation and its trace audit, run from a fresh clone for this page:</p>
+      </div>
+      <div class="evidence">
+        <div class="evidence-head"><span><code>python simulation/simulate.py &amp;&amp; python simulation/check_cases.py</code></span><span>run 2 December 2026, output trimmed to two of eight cases</span></div>
+<pre>{'case': 'normal_N_plus_one', 'pickup_s': 30, 'compressor1_start_s': 120,
+ 'compressor2_start_s': 195, 'both_at_duty_s': 254, 'tank_refilled_s': 683,
+ 'min_tank_percent': 70.41112215004213, 'peak_gen_kW': 2012.8616090322312, ...}
+{'case': 'late_chillers', 'pickup_s': 30, 'compressor1_start_s': 690,
+ 'compressor2_start_s': 765, 'both_at_duty_s': 824, 'tank_refilled_s': None,
+ 'min_tank_percent': 0.0, 'peak_gen_kW': 2012.8616090322312,
+ 'first_thermal_shortfall_s': 614, 'first_unserved_IT_s': None,
+ 'unmet_thermal_kWh': 48.44803036179099}
+...
+Eight cases verified, including machine states, trip shedding, per-path discharge,
+hydraulic limits and tank energy conservation.</pre>
+        <p class="caption">The regenerated CSV traces were byte-identical to the committed ones.</p>
+      </div>
+    </section>
+
+    <section id="links" class="case-section" aria-labelledby="links-h">
+      <h2 id="links-h">Related work</h2>
+      <ul class="related" role="list">
+        <li><a href="https://github.com/PaarthPatodia/2n-data-hall-electrical-design"><span class="kind">Repository</span><span class="name">2n-data-hall-electrical-design on GitHub</span></a></li>
+        <li><a href="../../work/battery-characterization-suite/"><span class="kind">Case study</span><span class="name">Battery Characterization Suite</span></a></li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <p class="footer-name">Paarth Patodia</p>
+      <p class="footer-line">B.S. Electrical Engineering, UMass Amherst, expected May 2028. Seeking a Summer 2027 engineering internship.</p>
+    </div>
+    <ul class="footer-links" role="list">
+      <li><a href="mailto:ppatodia@umass.edu">ppatodia@umass.edu</a></li>
+      <li><a href="https://github.com/PaarthPatodia" rel="me">github.com/PaarthPatodia</a></li>
+      <li><a href="https://www.linkedin.com/in/paarth-patodia-617a7a30a/" rel="me">LinkedIn</a></li>
+      <li><a href="../../assets/Paarth_Patodia_EE_Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Every claim on this site comes from my CV and my public repositories. Battery figures are outputs of the open-source toolkit on a synthetic cell. Static HTML, no analytics, no trackers.</p>
+  </div>
+</footer>
+<script src="../../js/site.js" defer></script>
+
+</body>
+</html>

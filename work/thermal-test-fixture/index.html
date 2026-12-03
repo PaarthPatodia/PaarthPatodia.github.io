@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heater-array thermal test fixture, a case study by Paarth Patodia</title>
+<meta name="description" content="Heater-array thermal test fixture: MOSFET-switched resistive heater channels, Arduino PWM firmware, FLIR thermal validation, and 4×4 / 8×8 array power and synchronisation trade-offs. Leapedge Aerospace and Defense, January 2026.">
+<meta name="author" content="Paarth Patodia">
+<meta name="theme-color" content="#F4F4F1">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://paarthpatodia.github.io/work/thermal-test-fixture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paarth Patodia">
+<meta property="og:title" content="Heater-array thermal test fixture">
+<meta property="og:description" content="Heater-array thermal test fixture: MOSFET-switched resistive heater channels, Arduino PWM firmware, FLIR thermal validation, and 4×4 / 8×8 array power and synchronisation trade-offs. Leapedge Aerospace and Defense, January 2026.">
+<meta property="og:url" content="https://paarthpatodia.github.io/work/thermal-test-fixture/">
+<meta property="og:image" content="https://paarthpatodia.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paarth Patodia, electrical engineering student at UMass Amherst: power systems, battery modelling and embedded hardware.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23F4F4F1'/%3E%3Cpath d='M4 11h5l2 12 4-7 5-3 6-1' fill='none' stroke='%2317191D' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='12' r='3.4' fill='%230B6E55'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-200-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B9BDB6" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0.5 L9.5 5 L0 9.5 z" fill="#17191D"/>
+    </marker>
+    <marker id="arrowhead-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0.5 L9.5 5 L0 9.5 z" fill="#6B727A"/>
+    </marker>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Paarth Patodia, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M3 11h5l2 12 4-7 5-3 7-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="12" r="3.4" fill="#0B6E55"/></svg>
+      <span>Paarth Patodia</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <nav id="site-menu" class="menu" aria-label="Site">
+      <ul class="menu-list" role="list">
+        <li><a href="../../#work" aria-current="page">Work</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small menu-resume" href="../../assets/Paarth_Patodia_EE_Resume.pdf" download>Résumé (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+
+<header class="case-head container">
+  <ol class="crumbs" role="list"><li><a href="../../">Home</a></li><li><a href="../../#work">Work</a></li><li>Heater-array thermal test fixture</li></ol>
+  <h1>Heater-array thermal test fixture</h1>
+  <p class="standfirst">MOSFET-switched resistive heater channels driven by Arduino PWM firmware, checked with a FLIR thermal camera against the commanded heating pattern, plus a power-budget and synchronisation study for 4×4 and 8×8 arrays.</p>
+  <dl class="case-meta">
+    <div><dt>Role</dt><dd>Embedded Systems Engineering Intern. Assembled and tested the heater channels, wrote the PWM firmware, and evaluated array-scaling trade-offs.</dd></div>
+    <div><dt>Organisation and dates</dt><dd>Leapedge Aerospace and Defense Technologies Pvt Ltd, Sohna, India. January 2026.</dd></div>
+    <div><dt>Tools</dt><dd>Arduino, PWM, MOSFET switching, breadboard and soldered assembly, FLIR thermal camera</dd></div>
+  </dl>
+</header>
+
+<div class="container">
+  <section class="key-result" aria-labelledby="kr-h">
+    <h2 id="kr-h">What was delivered</h2>
+    <div class="kr-text">
+      <p>Working heater channels on a thermal test fixture: the firmware commanded a heating pattern, the MOSFET channels switched the heaters, and a FLIR thermal image of the array was compared with the commanded states.</p>
+    </div>
+    <div class="kr-table">
+      <dl class="work-facts">
+        <div><dt>Hardware</dt><dd>MOSFET-switched resistive heater channels, assembled and tested on the bench.</dd></div>
+        <div><dt>Firmware</dt><dd>Arduino PWM firmware that switches channels between heating patterns.</dd></div>
+        <div><dt>Validation</dt><dd>FLIR thermal images compared with the commanded heating pattern.</dd></div>
+        <div><dt>Analysis</dt><dd>Power-budget and synchronisation trade-offs for 4×4 and 8×8 array architectures.</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<div class="container case-body">
+  <nav class="case-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol role="list">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#built">What I built</a></li>
+      <li><a href="#decisions">Design notes</a></li>
+      <li><a href="#scale">Array scaling: power and synchronisation</a></li>
+      <li><a href="#links">Related work</a></li>
+    </ol>
+  </nav>
+
+  <div class="case-main">
+
+    <section id="problem" class="case-section" aria-labelledby="problem-h">
+      <h2 id="problem-h">Problem</h2>
+      <div class="prose">
+        <p>A thermal test fixture needs a heat pattern that is known and repeatable. A grid of resistive heaters can provide one: each element is driven to a chosen average power, the grid as a whole presents a spatial pattern, and a thermal camera's image of it can be compared with what was commanded.</p>
+        <p>That needs one independently switched channel per heater, a switch that carries heater current from a logic-level signal, and firmware that sets each channel's duty and moves between patterns.</p>
+      </div>
+    </section>
+
+    <section id="built" class="case-section" aria-labelledby="built-h">
+      <h2 id="built-h">What I built</h2>
+      <figure class="figure">
+        <a class="diagram-link" href="../../assets/diagrams/heater-array-signal-chain-1920.jpg" aria-label="Open the diagram at full size">
+<picture>
+          <source type="image/webp" srcset="../../assets/diagrams/heater-array-signal-chain-960.webp 960w, ../../assets/diagrams/heater-array-signal-chain-1920.webp 1920w" sizes="(max-width: 1240px) 100vw, 1100px">
+          <img class="diagram-img" src="../../assets/diagrams/heater-array-signal-chain-1920.jpg" srcset="../../assets/diagrams/heater-array-signal-chain-960.jpg 960w, ../../assets/diagrams/heater-array-signal-chain-1920.jpg 1920w" sizes="(max-width: 1240px) 100vw, 1100px" width="1920" height="1072" alt="Conceptual signal chain of the heater-array fixture. Left to right: a heating pattern is programmed into Arduino firmware, which drives one PWM output per channel; each PWM line switches a MOSFET stage, and each stage powers one resistive heater element in the array. A FLIR thermal camera views the array, and the captured thermal image is compared against the commanded pattern." loading="lazy" decoding="async">
+        </picture>
+        </a>
+        <figcaption class="caption"><span class="fignum">Fig. 1.</span> <span class="what">Conceptual signal chain: firmware sets a PWM duty per channel; each PWM line switches a MOSFET; each MOSFET powers one heater element; the FLIR camera views the array and its image is compared with the commanded pattern.</span></figcaption>
+      </figure>
+      <div class="prose">
+        <ul>
+          <li><strong>Heater channels.</strong> MOSFET-switched resistive heater channels, assembled and tested on the bench: gate drive from a logic-level output, heater current through the switch, and each channel checked before trusting the array.</li>
+          <li><strong>PWM firmware.</strong> Arduino code that holds heating patterns and drives them onto the channels as per-channel PWM duty cycles, switching between patterns over time.</li>
+          <li><strong>Thermal validation.</strong> The array captured with a FLIR thermal camera and compared with the commanded states.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="decisions" class="case-section" aria-labelledby="decisions-h">
+      <h2 id="decisions-h">Design notes</h2>
+      <div class="prose">
+        <p>PWM gives proportional control of a resistive element's average power from a digital output. A heater's thermal time constant is long compared with the PWM period, so the element integrates the pulses into a steady temperature. A MOSFET per channel keeps heater current off the microcontroller and lets one logic line switch a much larger load.</p>
+      </div>
+    </section>
+
+    <section id="scale" class="case-section" aria-labelledby="scale-h">
+      <h2 id="scale-h">Array scaling: power and synchronisation</h2>
+      <div class="prose">
+        <p>I evaluated 4×4 and 8×8 array architectures against two constraints. Power budget: going from 16 to 64 channels multiplies the total heater current the supply and distribution must carry when many elements are on at once, along with switching losses. Synchronisation: many PWM channels must stay coherent so a pattern appears as one thermal image rather than a set of independently timed elements.</p>
+      </div>
+    </section>
+
+    <section id="links" class="case-section" aria-labelledby="links-h">
+      <h2 id="links-h">Related work</h2>
+      <ul class="related" role="list">
+        <li><a href="../../#experience"><span class="kind">Experience</span><span class="name">Leapedge Aerospace and Defense Technologies, January 2026</span></a></li>
+        <li><a href="../../work/data-hall-power-design/"><span class="kind">Case study</span><span class="name">Fault-tolerant power for a 1 MW data hall</span></a></li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <p class="footer-name">Paarth Patodia</p>
+      <p class="footer-line">B.S. Electrical Engineering, UMass Amherst, expected May 2028. Seeking a Summer 2027 engineering internship.</p>
+    </div>
+    <ul class="footer-links" role="list">
+      <li><a href="mailto:ppatodia@umass.edu">ppatodia@umass.edu</a></li>
+      <li><a href="https://github.com/PaarthPatodia" rel="me">github.com/PaarthPatodia</a></li>
+      <li><a href="https://www.linkedin.com/in/paarth-patodia-617a7a30a/" rel="me">LinkedIn</a></li>
+      <li><a href="../../assets/Paarth_Patodia_EE_Resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="footer-note">Every claim on this site comes from my CV and my public repositories. Battery figures are outputs of the open-source toolkit on a synthetic cell. Static HTML, no analytics, no trackers.</p>
+  </div>
+</footer>
+<script src="../../js/site.js" defer></script>
+
+</body>
+</html>
