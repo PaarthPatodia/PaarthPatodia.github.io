@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fault-tolerant power for a 1 MW data hall, a case study by Paarth Patodia</title>
-<meta name="description" content="Fault-tolerant power for a 1 MW data hall: a preliminary 2N electrical design with one-line drawings, Excel sizing schedules, pandapower load-flow and IEC 60909 fault studies, and a one-second outage simulation. Independent design study by Paarth Patodia.">
+<meta name="description" content="Fault-tolerant power for a 1 MW data hall: a preliminary 2N electrical design with one-line drawings, Excel sizing schedules, pandapower load-flow and IEC 60909 fault studies, protection coordination, IEEE 1584 arc-flash calculations, a UPS topology comparison and a one-second outage simulation. Independent design study by Paarth Patodia.">
 <meta name="author" content="Paarth Patodia">
 <meta name="theme-color" content="#F4F4F1">
 <meta name="color-scheme" content="light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paarth Patodia">
 <meta property="og:title" content="Fault-tolerant power for a 1 MW data hall">
-<meta property="og:description" content="Fault-tolerant power for a 1 MW data hall: a preliminary 2N electrical design with one-line drawings, Excel sizing schedules, pandapower load-flow and IEC 60909 fault studies, and a one-second outage simulation. Independent design study by Paarth Patodia.">
+<meta property="og:description" content="Fault-tolerant power for a 1 MW data hall: a preliminary 2N electrical design with one-line drawings, Excel sizing schedules, pandapower load-flow and IEC 60909 fault studies, protection coordination, IEEE 1584 arc-flash calculations, a UPS topology comparison and a one-second outage simulation. Independent design study by Paarth Patodia.">
 <meta property="og:url" content="https://paarthpatodia.github.io/work/data-hall-power-design/">
 <meta property="og:image" content="https://paarthpatodia.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -69,12 +69,12 @@
 <header class="case-head container">
   <ol class="crumbs" role="list"><li><a href="../../">Home</a></li><li><a href="../../#work">Work</a></li><li>Fault-tolerant power for a 1 MW data hall</li></ol>
   <h1>Fault-tolerant power for a 1 MW data hall</h1>
-  <p class="standfirst">How do you keep a 1 MW data hall powered and cooled when a utility feed or a piece of equipment fails? A preliminary 2N electrical design that answers it, from two 13.8 kV utility services down to 40 dual-corded 25 kW racks, checked with sizing schedules, a load-flow and fault study, and an outage simulation.</p>
+  <p class="standfirst">How do you keep a 1 MW data hall powered and cooled when a utility feed or a piece of equipment fails? A preliminary 2N electrical design that answers it, from two 13.8 kV utility services down to 40 dual-corded 25 kW racks, checked with sizing schedules, load-flow and fault studies, protection coordination and arc-flash calculations, an outage simulation, and a comparison against four alternative UPS architectures.</p>
   <dl class="case-meta">
     <div><dt>Role</dt><dd>Sole author. Independent design study, November to December 2026.</dd></div>
     <div><dt>Site</dt><dd>Hypothetical site in Amherst, MA. Equipment sized from manufacturer data (Caterpillar, Carrier, Vertiv, Eaton, EnerSys).</dd></div>
-    <div><dt>Deliverables</dt><dd>Three-sheet one-line set (DWG/DXF and PDF), Excel sizing schedules, a seven-page design report, study and simulation code.</dd></div>
-    <div><dt>Tools</dt><dd>AutoCAD, Python, pandapower, ezdxf, Excel, pytest with CI</dd></div>
+    <div><dt>Deliverables</dt><dd>Three-sheet one-line set (DWG/DXF and PDF), Excel sizing schedules, an 11-page design report, study, protection, simulation and comparison code.</dd></div>
+    <div><dt>Tools</dt><dd>AutoCAD, Python, pandapower, ezdxf, Excel, pytest with CI. IEC 60909, IEEE 1584-2018, ISO 8528-5, IEEE 493.</dd></div>
   </dl>
   <div class="case-actions">
     <a class="btn btn-primary btn-small" href="https://github.com/PaarthPatodia/2n-data-hall-electrical-design">Repository on GitHub</a>
@@ -87,12 +87,14 @@
   <section class="key-result" aria-labelledby="kr-h">
     <h2 id="kr-h">Key results</h2>
     <div class="kr-text">
-      <p>With one utility path out, the surviving path carries the full 1 MW IT load inside voltage and loading limits. The worst 480 V fault stays below the proposed equipment rating at every bus. And the outage simulation shows exactly when chilled-water storage runs out if the chillers restart late, which makes chiller restart time a design input rather than a detail.</p>
+      <p>With one utility path out, the surviving path carries the full 1 MW IT load inside voltage and loading limits. The worst 480 V fault stays below the proposed equipment rating at every bus, and a maintenance-mode setting cuts the switchboard arc-flash energy tenfold. The outage simulation shows exactly when chilled-water storage runs out if the chillers restart late, which makes chiller restart time a design input rather than a detail. Compared against four alternative UPS architectures, 2N remains the recommendation at 1 MW.</p>
     </div>
     <div class="kr-table">
       <dl class="work-facts">
         <div><dt>Load flow</dt><dd>Full 1 MW served with one utility path out: minimum bus voltage <span class="num">0.966 p.u.</span>, peak branch loading <span class="num">91.1 %</span>.</dd></div>
         <div><dt>Fault duty</dt><dd>Peak 480 V duty <span class="num">55.9 kA</span> including motor contribution, against a proposed <span class="num">65 kA</span> rating. IEC 60909, cross-checked by hand.</dd></div>
+        <div><dt>Arc flash</dt><dd>IEEE 1584-2018, validated against two Annex D examples. Maintenance mode cuts switchboard incident energy from <span class="num">37.8</span> to <span class="num">3.8 cal/cm²</span>.</dd></div>
+        <div><dt>Architecture</dt><dd>Five UPS configurations compared; distributed redundancy stays <span class="num">5–10 %</span> cheaper than 2N across a <span class="num">±30 %</span> equipment-cost sensitivity.</dd></div>
         <div><dt>Ride-through</dt><dd>10 minutes of full-load UPS ride-through at battery end of life: <span class="num">169.2 kWh</span> usable AC per IT bank, <span class="num">21.7 kWh</span> per mechanical bank.</dd></div>
         <div><dt>Outage</dt><dd>Eight scenarios at one-second steps. With delayed chiller restart, storage runs out at <span class="num">614 s</span>, leaving <span class="num">48.4 kWh</span> of unmet cooling.</dd></div>
       </dl>
@@ -108,7 +110,10 @@
       <li><a href="#sizing">Sizing schedules</a></li>
       <li><a href="#loadflow">Load flow</a></li>
       <li><a href="#fault">Short-circuit study</a></li>
+      <li><a href="#protection">Protection and arc flash</a></li>
       <li><a href="#outage">Outage simulation</a></li>
+      <li><a href="#generators">Generator load acceptance</a></li>
+      <li><a href="#topology">Why 2N: five architectures</a></li>
       <li><a href="#repro">Reproducing the results</a></li>
       <li><a href="#links">Related work</a></li>
     </ol>
@@ -167,6 +172,7 @@
       </div>
       <div class="prose">
         <p>Backup energy is sized for 10 minutes of full-load ride-through at battery end of life: <strong>169.2 kWh</strong> of usable AC energy per IT UPS bank and <strong>21.7 kWh</strong> per mechanical UPS bank. Each mechanical inverter is rated for the entire protected cooling duty, 130.4 kW, because it must carry both sides' share if the other unit is lost.</p>
+        <p>The chiller feeders are 450 A breakers, coordinated with the chiller manufacturer's minimum circuit ampacity and maximum overcurrent protection limits and checked for compressor-start ride-through. The same breaker specification appears on the drawings, the schedules and the protection study.</p>
       </div>
     </section>
 
@@ -193,8 +199,8 @@
     <section id="fault" class="case-section" aria-labelledby="fault-h">
       <h2 id="fault-h">Short-circuit study</h2>
       <div class="prose">
-        <p>The same model computes an IEC 60909 three-phase fault at every bus, for utility strengths of 100, 250 and 500 MVA and for the two-generator mode, then adds a motor-contribution allowance and screens each result against a candidate interrupting rating (65 kA at 480 V, 25 kA at 13.8 kV and 415 V). Every bus passes. The worst case is the 480 V transformer secondary on a 500 MVA utility: <strong>55.9 kA</strong> against 65 kA, a 14 % margin.</p>
-        <p>I cross-checked the solver by hand at four buses, with the IEC method and with a simplified ANSI/IEEE first-cycle method:</p>
+        <p>The same model computes an IEC 60909 three-phase fault at every bus, for utility strengths of 100, 250 and 500 MVA and for the two-generator mode using Caterpillar's published D1250 GC alternator data, then adds a motor-contribution allowance and screens each result against a candidate interrupting rating (65 kA at 480 V, 25 kA at 13.8 kV and 415 V). Every bus passes. The worst case is the 480 V transformer secondary on a 500 MVA utility: <strong>55.9 kA</strong> against 65 kA, a 14 % margin.</p>
+        <p>I cross-checked the solver with an independent per-unit calculation that shares no code with the model. It lands within 0.1 % of pandapower on utility-fed buses and about 1 % on generator-fed buses. At four buses, the IEC method against a simplified ANSI/IEEE first-cycle method:</p>
       </div>
       <div class="tbl-scroll">
         <table class="tbl tbl--dense">
@@ -203,9 +209,56 @@
             <tr><td>13.8 kV utility A, 250 MVA</td><td class="num">10.46 kA</td><td class="num">10.46 kA</td><td class="num">10.46 kA</td><td class="num">10.0</td></tr>
             <tr><td>480 V transformer A secondary, 250 MVA</td><td class="num">47.88 kA</td><td class="num">47.88 kA</td><td class="num">44.56 kA</td><td class="num">6.35</td></tr>
             <tr><td>480 V main ATS A, 250 MVA</td><td class="num">46.34 kA</td><td class="num">46.34 kA</td><td class="num">43.10 kA</td><td class="num">5.76</td></tr>
-            <tr><td>480 V generator section GA, two sets</td><td class="num">27.28 kA</td><td class="num">27.28 kA</td><td class="num">25.03 kA</td><td class="num">20.0</td></tr>
+            <tr><td>480 V generator section GA, two sets</td><td class="num">53.32 kA</td><td class="num">53.32 kA</td><td class="num">51.09 kA</td><td class="num">6.03</td></tr>
           </tbody>
-          <caption>From <code>study/results/hand_checks.csv</code>. The hand IEC calculation matches pandapower at every bus; at 480 V the IEC result runs 7 to 9 % above the ANSI-style figure.</caption>
+          <caption>From <code>study/results/hand_checks.csv</code>. The hand IEC calculation matches pandapower at every bus; at 480 V the IEC result runs 4 to 8 % above the ANSI-style figure, as expected from the IEC voltage factor.</caption>
+        </table>
+      </div>
+    </section>
+
+
+    <section id="protection" class="case-section" aria-labelledby="protection-h">
+      <h2 id="protection-h">Protection coordination and arc flash</h2>
+      <div class="prose">
+        <p>I set and checked the Eaton protective devices on path A: an EDR-5000 relay on the 13.8 kV breaker, Magnum PXR power breakers in the 480 V switchgear, and Power Defense breakers for feeders, PDUs and rack branches. Trip bands come from Eaton's published curves and tolerances, and every upstream/downstream pair is checked in utility mode, two-generator mode, one-generator mode, and with the UPS inverter as the only source.</p>
+      </div>
+      <figure class="figure">
+        <a class="diagram-link" href="../../assets/figures/tcc-utility-path-1230.jpg" aria-label="Open the time-current curves at full size">
+<picture>
+          <source type="image/webp" srcset="../../assets/figures/tcc-utility-path-615.webp 615w, ../../assets/figures/tcc-utility-path-1230.webp 1230w" sizes="(max-width: 1240px) 100vw, 900px">
+          <img src="../../assets/figures/tcc-utility-path-1230.jpg" srcset="../../assets/figures/tcc-utility-path-615.jpg 615w, ../../assets/figures/tcc-utility-path-1230.jpg 1230w" sizes="(max-width: 1240px) 100vw, 900px" width="1230" height="960" alt="Time-current coordination curves for utility mode on path A, plotted on log-log axes of current at 480 V against time in seconds. From left to right: the 50 A rack branch breaker, the PDU secondary and primary breakers, the 2,000 A UPS output breaker, the 3,200 A switchboard main, and the 13.8 kV EDR-5000 relay referred to 480 V, with the transformer damage curve to the right. Each device is drawn as a band between earliest trip and latest clearing. Vertical lines mark the maximum fault current at the RPP, the PDU primary at 34.1 kA and the switchboard at 50.2 kA." loading="lazy" decoding="async">
+        </picture>
+        </a>
+        <figcaption class="caption"><span class="fignum">Fig. 3.</span> <span class="what">Time-current curves for utility mode, path A, from the 13.8 kV relay down to a rack branch (480 V base).</span></figcaption>
+      </figure>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Switchgear and feeders, utility and two-generator modes</td><td>Selective to the maximum fault: one fault trips one breaker</td></tr>
+            <tr><td>UPS inverter as the only source</td><td>Rack and PDU secondary breakers clear inside the inverter's 300 ms current limit</td></tr>
+            <tr><td>Interrupting ratings</td><td>Every breaker passes</td></tr>
+            <tr><td>Close-in fault at a rack power panel</td><td>PDU primary over rack breaker selective to 7.15 kA of 8.55 kA</td></tr>
+            <tr><td>One generator running</td><td>Generator breaker and tie selective over the generator feeder to 4.17 kA</td></tr>
+          </tbody>
+          <caption>From <code>protection/results/selectivity.csv</code>. The last two rows are the selectivity limits the study identified.</caption>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The study found two places where coordination runs out. A bolted fault at a rack power panel, seen through the PDU transformer, reaches the fixed 7,200 A instantaneous override of the PDU primary breaker, so PDU A1 would trip instead of one rack circuit; the racks stay up on cord B. With only one generator running, its sustained fault current (300 %, 5,640 A) sits below the generator feeder's short-delay pickup, which is the single-generator protection gap: a feeder fault could open the tie or the surviving set's breaker instead of the feeder. For each, the design report names the change to investigate next, such as voltage-restrained overcurrent (51V) on the generator through the EDR-5000.</p>
+        <p>Arc-flash incident energy uses my implementation of IEEE 1584-2018, which reproduces the standard's two Annex D worked examples, with clearing times taken from the coordination study:</p>
+      </div>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Location (utility mode unless noted)</th><th scope="col" class="num">Bolted fault</th><th scope="col" class="num">Clearing</th><th scope="col" class="num">Incident energy</th></tr></thead>
+          <tbody>
+            <tr><td class="rowhead">SWBD-A main bus, normal settings</td><td class="num">50.2 kA</td><td class="num">0.40 s</td><td class="num">37.8 cal/cm²</td></tr>
+            <tr><td class="rowhead">SWBD-A main bus, maintenance mode on</td><td class="num">50.2 kA</td><td class="num">0.04 s</td><td class="num">3.8 cal/cm²</td></tr>
+            <tr><td>UPS-A output switchboard, maintenance mode on</td><td class="num">42.8 kA</td><td class="num">0.04 s</td><td class="num">3.4 cal/cm²</td></tr>
+            <tr><td>Generator bus GA, two sets (87B)</td><td class="num">51.8 kA</td><td class="num">0.10 s</td><td class="num">9.6 cal/cm²</td></tr>
+            <tr><td>RPP A1 panelboard bus</td><td class="num">8.55 kA</td><td class="num">0.10 s</td><td class="num">2.7 cal/cm²</td></tr>
+          </tbody>
+          <caption>From <code>protection/results/arc_flash.csv</code>, 500 MVA utility. Maintenance mode (Eaton ARMS) meets NEC 240.87 on the 1,200 A and larger breakers.</caption>
         </table>
       </div>
     </section>
@@ -274,7 +327,7 @@
 <path class="series trace sim-nominal" pathLength="1" d="M70.0 260.3 L159.2 296.8 L188.4 305.9 L213.4 310.8 L231.2 312.8 L294.0 313.3 L314.0 312.2 L333.2 309.2 L556.5 260.0 L926.0 260.0"/>
 </svg>
         <figcaption class="caption">
-          <span class="fignum">Fig. 3.</span> <span class="what">Generator output and chilled-water tank reserve in the first 1,200 s after a utility loss, redrawn from the simulation's per-second traces.</span>
+          <span class="fignum">Fig. 4.</span> <span class="what">Generator output and chilled-water tank reserve in the first 1,200 s after a utility loss, redrawn from the simulation's per-second traces.</span>
           <ul class="legend" role="list" aria-label="Legend"><li><i class="accent"></i>Nominal chiller restart</li><li><i class="muted-line"></i>Delayed chiller restart</li><li><i class="dashed"></i>Tank empty, delayed case</li></ul>
         </figcaption>
       </figure>
@@ -298,10 +351,65 @@
       </div>
     </section>
 
+
+    <section id="generators" class="case-section" aria-labelledby="generators-h">
+      <h2 id="generators-h">Generator load acceptance</h2>
+      <div class="prose">
+        <p>The outage traces also say how big each load step on the generators is. I screened every step against ISO 8528-5 performance class G3, using Caterpillar's published data for this set: the motor-starting curve, transient reactance, rotor inertia and BMEP. It is a step-response screen rather than a dynamic simulation, so its verdicts are screening estimates.</p>
+      </div>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col">Load event, per running set</th><th scope="col" class="num">Step</th><th scope="col" class="num">Voltage dip</th><th scope="col">Screen</th></tr></thead>
+          <tbody>
+            <tr><td>Pickup and UPS rectifier walk-in</td><td class="num">5.7 %, then 4.7 %/s</td><td class="num">0.7 %</td><td>Within G3</td></tr>
+            <tr><td>Chiller compressor start</td><td class="num">12.1 %</td><td class="num">2.3 %</td><td>Within G3</td></tr>
+            <tr><td>Running set trips, survivor after 100 ms shed</td><td class="num">25.8 %</td><td class="num">3.1 %</td><td>Outside G3</td></tr>
+            <tr><td class="rowhead">Same, with 50 ms shed and UPS input limited to 85 % for 45 s</td><td class="num">11.6 %</td><td class="num">1.4 %</td><td>Within G3 at a 25 % step limit</td></tr>
+          </tbody>
+          <caption>From <code>generator/results/</code>. Sensitivities at 20 % and 37 % step limits are in the repository.</caption>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The normal restart sequence stays inside the screen. A running-set trip does not, so I evaluated staged transfers, faster load shedding and UPS input-current limiting; the faster shed combined with the input limit brings the trip case back inside the screen at the assumed step limit.</p>
+      </div>
+    </section>
+
+    <section id="topology" class="case-section" aria-labelledby="topology-h">
+      <h2 id="topology-h">Why 2N: five architectures compared</h2>
+      <div class="prose">
+        <p>2N is not the only way to make a data hall fault-tolerant, so I compared it with distributed redundant (three UPS modules making two, at 750 and 600 kVA), a block-redundant catcher with static transfer switches, and parallel N+1. Each is costed, its losses calculated, its availability modelled with IEEE 493 failure data, and each is run through the same eight outage scenarios.</p>
+      </div>
+      <figure class="figure">
+        <a class="diagram-link" href="../../assets/figures/topology-comparison-1760.jpg" aria-label="Open the topology comparison at full size">
+<picture>
+          <source type="image/webp" srcset="../../assets/figures/topology-comparison-1360.webp 1360w, ../../assets/figures/topology-comparison-1760.webp 1760w" sizes="(max-width: 1240px) 100vw, 900px">
+          <img src="../../assets/figures/topology-comparison-1360.jpg" srcset="../../assets/figures/topology-comparison-1360.jpg 1360w, ../../assets/figures/topology-comparison-1760.jpg 1760w" sizes="(max-width: 1240px) 100vw, 900px" width="1360" height="396" alt="Three bar charts comparing five UPS architectures: 2N, distributed redundant at 750 and 600 kVA, block-redundant catcher, and parallel N+1. Critical-power capital cost is about 1.8 million dollars for 2N, lowest for DR 600 at about 1.6 million and highest for the catcher at about 2.2 million. Losses at 50 percent IT load are highest for 2N at about 49 kW and lowest for DR 600 at about 42 kW. Rack downtime on a log scale is about one thousandth of a minute per year for 2N and both DR options, slightly more for the catcher, and several minutes per year for parallel N+1." loading="lazy" decoding="async">
+        </picture>
+        </a>
+        <figcaption class="caption"><span class="fignum">Fig. 5.</span> <span class="what">Capital cost, losses and rack downtime for the five configurations.</span></figcaption>
+      </figure>
+      <div class="tbl-scroll">
+        <table class="tbl tbl--dense">
+          <thead><tr><th scope="col"></th><th scope="col" class="num">2N</th><th scope="col" class="num">DR, 3 × 600 kVA</th><th scope="col" class="num">Catcher 2+1</th><th scope="col" class="num">Parallel N+1</th></tr></thead>
+          <tbody>
+            <tr><td>Critical-power capex</td><td class="num">$1.79M</td><td class="num">−9.5 %</td><td class="num">+25 %</td><td class="num">−5.4 %</td></tr>
+            <tr><td>Losses at 50 % IT</td><td class="num">48.9 kW</td><td class="num">41.5 kW</td><td class="num">46.4 kW</td><td class="num">46.4 kW</td></tr>
+            <tr><td>Rack availability, independent failures</td><td class="num">8.7 nines</td><td class="num">8.7 nines</td><td class="num">8.3 nines</td><td class="num">4.9 nines</td></tr>
+            <tr><td>Double contingency ride-through</td><td class="num">1,200 s</td><td class="num">907 s</td><td class="num">600 s</td><td class="num">900 s</td></tr>
+          </tbody>
+          <caption>From <code>comparison/results/</code>, at planning prices. Double contingency is a generator-bus fault with the spare set unavailable.</caption>
+        </table>
+      </div>
+      <div class="prose">
+        <p>To see which assumptions could change the answer, I varied every equipment price by ±30 %, the common-cause failure factors from independent to high, and the outage rate of the shared chilled-water tank. Distributed redundancy stayed 5–10 % cheaper than 2N in every price scenario. Adding common-cause failures brings 2N and distributed redundancy level, and shows same-model UPS and transfer-switch pairs, and the shared cooling tank and headers, to be the dominant limits on availability; vendor diversity between paths A and B buys more than extra topology.</p>
+        <p>The recommendation is to keep 2N at 1 MW. Distributed redundancy matches its availability for less capital, but gives up about a quarter of the double-contingency ride-through and needs rack-to-UPS load management; it becomes the better choice as the hall grows.</p>
+      </div>
+    </section>
+
     <section id="repro" class="case-section" aria-labelledby="repro-h">
       <h2 id="repro-h">Reproducing the results</h2>
       <div class="prose">
-        <p>Every number on this page comes out of scripts in the repository, and pytest regression tests run in CI. A clean checkout reproduces the simulation traces and study results bit for bit. This is the simulation and its trace audit, run from a fresh clone for this page:</p>
+        <p>Every number on this page comes out of scripts in the repository (study, protection, simulation, generator and comparison), and pytest regression tests run in CI. A clean checkout reproduces the simulation traces and study results bit for bit. This is the simulation and its trace audit, run from a fresh clone for this page:</p>
       </div>
       <div class="evidence">
         <div class="evidence-head"><span><code>python simulation/simulate.py &amp;&amp; python simulation/check_cases.py</code></span><span>run 2 December 2026, output trimmed to two of eight cases</span></div>

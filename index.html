@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paarth Patodia, electrical engineering student: power systems, battery modelling, embedded hardware</title>
-<meta name="description" content="Paarth Patodia studies electrical engineering at UMass Amherst (B.S., expected May 2028). Power systems design: a 2N electrical design for a 1 MW data hall with load-flow, fault and outage studies. Battery characterization at Maruti Suzuki and embedded hardware. Seeking a Summer 2027 engineering internship.">
+<title>Paarth Patodia, electrical engineering student: power systems, battery modelling, analog and embedded hardware</title>
+<meta name="description" content="Paarth Patodia studies electrical engineering at UMass Amherst (B.S., expected May 2028). Power systems design: a 2N electrical design for a 1 MW data hall with load-flow, fault, protection, arc-flash and outage studies. Battery characterization at Maruti Suzuki, analog amplifier design and embedded hardware. Seeking a Summer 2027 engineering internship.">
 <meta name="author" content="Paarth Patodia">
 <meta name="theme-color" content="#F4F4F1">
 <meta name="color-scheme" content="light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paarth Patodia">
 <meta property="og:title" content="Paarth Patodia, electrical engineering student">
-<meta property="og:description" content="Paarth Patodia studies electrical engineering at UMass Amherst (B.S., expected May 2028). Power systems design: a 2N electrical design for a 1 MW data hall with load-flow, fault and outage studies. Battery characterization at Maruti Suzuki and embedded hardware. Seeking a Summer 2027 engineering internship.">
+<meta property="og:description" content="Paarth Patodia studies electrical engineering at UMass Amherst (B.S., expected May 2028). Power systems design: a 2N electrical design for a 1 MW data hall with load-flow, fault, protection, arc-flash and outage studies. Battery characterization at Maruti Suzuki, analog amplifier design and embedded hardware. Seeking a Summer 2027 engineering internship.">
 <meta property="og:url" content="https://paarthpatodia.github.io/">
 <meta property="og:image" content="https://paarthpatodia.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -72,15 +72,15 @@
     <div class="hero-copy">
       <p class="hero-kicker">B.S. Electrical Engineering, University of Massachusetts Amherst, expected May 2028</p>
       <h1 id="name">Paarth Patodia</h1>
-      <p class="focus">Electrical engineering student working on power systems: one-line design, load-flow and fault studies, and battery-backed ride-through.</p>
-      <p class="intro">My latest project is a preliminary <a href="work/data-hall-power-design/">2N power design for a 1 MW data hall</a>. Before that I characterised LFP cells at <a href="#experience">Maruti Suzuki</a> and built switched heater channels at Leapedge.</p>
+      <p class="focus">Electrical engineering student working on power systems: one-line design, load-flow and fault studies, protection coordination and arc flash, and battery-backed ride-through.</p>
+      <p class="intro">My latest project is a preliminary <a href="work/data-hall-power-design/">2N power design for a 1 MW data hall</a>. Before that I characterised LFP cells at <a href="#experience">Maruti Suzuki</a>, built switched heater channels at Leapedge, and this semester designed and measured <a href="#w5-h">NMOS amplifiers</a> on the bench.</p>
       <ul class="focus-areas" role="list" aria-label="Focus areas">
-        <li>Power distribution</li><li>Short-circuit and load flow</li><li>Battery modelling</li><li>Embedded hardware</li>
+        <li>Power distribution</li><li>Short-circuit, protection and arc flash</li><li>Battery modelling</li><li>Analog circuits</li><li>Embedded hardware</li>
       </ul>
       <p class="availability">Seeking a Summer 2027 engineering internship</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#work">View selected work</a>
-        <a class="btn btn-secondary" href="assets/Paarth_Patodia_EE_Resume.pdf" download>Download résumé <span class="visually-hidden">(PDF, 92 KB)</span></a>
+        <a class="btn btn-secondary" href="assets/Paarth_Patodia_EE_Resume.pdf" download>Download résumé <span class="visually-hidden">(PDF, 57 KB)</span></a>
         <a class="text-link" href="#contact">Contact</a>
       </div>
     </div>
@@ -158,7 +158,7 @@
 <section id="work" class="section container" aria-labelledby="work-h">
   <div class="section-head">
     <h2 id="work-h">Selected work</h2>
-    <p class="note">Five pieces of work, each with a detailed page. Start with the data hall: a full preliminary electrical design, with every result reproducible from the public repository.</p>
+    <p class="note">Six pieces of work, most with a detailed page. Start with the data hall: a full preliminary electrical design, with every result reproducible from the public repository.</p>
   </div>
 
   <div class="work-list">
@@ -167,14 +167,15 @@
       <div class="work-copy">
         <p class="work-kicker">Power systems · Independent design study</p>
         <h3 id="w0-h"><a href="work/data-hall-power-design/">Fault-tolerant power for a 1 MW data hall</a></h3>
-        <p class="work-summary">A preliminary 2N power distribution system for 40 dual-corded 25 kW racks: separate 13.8 kV utility feeds, 2.5 MVA transformers, dual UPS and N+1 standby generation, checked with load-flow, fault and outage studies.</p>
+        <p class="work-summary">A preliminary 2N power distribution system for 40 dual-corded 25 kW racks: separate 13.8 kV utility feeds, 2.5 MVA transformers, dual UPS and N+1 standby generation, checked with load-flow, fault, protection, arc-flash and outage studies, and compared against four alternative UPS architectures.</p>
         <dl class="work-facts">
-          <div><dt>My role</dt><dd>Sole author, November to December 2026. Drawings, sizing schedules, studies and simulation.</dd></div>
+          <div><dt>My role</dt><dd>Sole author, November to December 2026. Drawings, sizing schedules, studies, protection settings and simulation.</dd></div>
           <div><dt>Load flow</dt><dd>With one utility path out, the model served the full 1 MW IT load at a minimum bus voltage of <span class="num">0.966 p.u.</span> and peak branch loading of <span class="num">91.1 %</span>.</dd></div>
           <div><dt>Fault duty</dt><dd>Peak 480 V fault duty <span class="num">55.9 kA</span> including motor contribution, against a proposed <span class="num">65 kA</span> rating (IEC 60909, cross-checked by hand).</dd></div>
+          <div><dt>Arc flash</dt><dd>IEEE 1584-2018 calculations; a maintenance-mode setting cut modeled switchboard incident energy from <span class="num">37.8</span> to <span class="num">3.8 cal/cm²</span>.</dd></div>
         </dl>
         <ul class="work-tags" role="list" aria-label="Technologies">
-          <li>AutoCAD (DWG/DXF)</li><li>pandapower</li><li>IEC 60909</li><li>Python</li><li>Excel schedules</li><li>pytest</li>
+          <li>AutoCAD (DWG/DXF)</li><li>pandapower</li><li>IEC 60909</li><li>IEEE 1584</li><li>Protection coordination</li><li>Python</li><li>Excel schedules</li>
         </ul>
         <div class="work-actions">
           <a class="btn btn-secondary btn-small" href="work/data-hall-power-design/">Read the case study</a>
@@ -308,6 +309,35 @@
       </div>
     </article>
 
+    <article class="work-item work-item--compact" aria-labelledby="w5-h">
+      <div class="work-copy">
+        <p class="work-kicker">Analog circuits · ECE 310 lab project</p>
+        <h3 id="w5-h"><a href="https://github.com/PaarthPatodia/NMOS-Amplifier-Design-and-Characterization">NMOS amplifier design and characterization</a></h3>
+        <p class="work-summary">Two CD4007 NMOS common-source amplifiers, designed with hand calculations and LTspice/ngspice, breadboarded, and measured with an ADALM2000. Targets: gain above 4.5 V/V, 1 Vpp at 4 kHz into 10 nF, input resistance above 35 kΩ, and a 2 mW budget from 5 V.</p>
+        <dl class="work-facts">
+          <div><dt>My role</dt><dd>Designed, simulated, built and measured both amplifiers, November to December 2026. Recalculated the bias and re-simulated after substituting the 330 kΩ / 1.5 MΩ resistors available at the bench.</dd></div>
+          <div><dt>Measured</dt><dd>Gain <span class="num">4.56 V/V</span>, cutoff <span class="num">3.22 kHz</span>, input resistance <span class="num">50.7 kΩ</span>: <span class="num">−6.1&nbsp;%</span>, <span class="num">+10.9&nbsp;%</span> and <span class="num">−6.6&nbsp;%</span> against simulation or hand calculation. Output swing <span class="num">1.13 Vpp</span> at 4 kHz against a 1.0 Vpp target.</dd></div>
+          <div><dt>Large signal</dt><dd>3 dB input compression at <span class="num">1.36 Vpp</span> and <span class="num">11.5&nbsp;%</span> THD there; identified the generator's 12-bit distortion floor at small inputs.</dd></div>
+        </dl>
+        <ul class="work-tags" role="list" aria-label="Technologies"><li>LTspice</li><li>ngspice</li><li>ADALM2000 / Scopy</li><li>Bode plots</li><li>THD</li><li>Process corners</li></ul>
+        <div class="work-actions">
+          <a class="btn btn-secondary btn-small" href="https://github.com/PaarthPatodia/NMOS-Amplifier-Design-and-Characterization">Repository on GitHub</a>
+          <a class="text-link" href="https://github.com/PaarthPatodia/NMOS-Amplifier-Design-and-Characterization/blob/main/reports/Lab_4_Measurement_Report.pdf">Measurement report (PDF)</a>
+        </div>
+      </div>
+      <div class="work-visual">
+        <figure class="figure">
+          <a class="diagram-link" href="assets/figures/nmos-lab4-gain-1740.png" aria-label="Open the frequency-response plot at full size">
+<picture>
+            <source type="image/webp" srcset="assets/figures/nmos-lab4-gain-870.webp 870w, assets/figures/nmos-lab4-gain-1740.webp 1746w" sizes="(max-width: 799px) 100vw, 560px">
+            <img src="assets/figures/nmos-lab4-gain-870.png" srcset="assets/figures/nmos-lab4-gain-870.png 870w, assets/figures/nmos-lab4-gain-1740.png 1746w" sizes="(max-width: 799px) 100vw, 560px" width="870" height="423" alt="Loaded gain magnitude in decibels from 10 Hz to 4 kHz on a log frequency axis. The LTspice re-run with the 330 kilohm and 1.5 megohm bias resistors sits at about 13.7 dB midband; the measured points from the ADALM2000 network analyzer sit slightly lower at about 13.2 dB. Both roll off above 1 kHz, with the simulated minus 3 dB frequency marked at 2.902 kHz and the measured one at 3.220 kHz." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption class="caption"><span class="what">Measured against simulated loaded gain, 10 Hz to 4 kHz, from my Lab 4 measurement report.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
     <div class="work-row">
       <article class="work-item" aria-labelledby="w2-h">
         <div class="work-copy">
@@ -399,30 +429,19 @@
 <section id="experience" class="section container" aria-labelledby="exp-h">
   <div class="section-head">
     <h2 id="exp-h">Experience</h2>
-    <p class="note">Four internships, most recent first. Where a project page covers the work, the entry points to it rather than repeating it.</p>
+    <p class="note">Engineering internships, most recent first, then additional professional experience. Where a project page covers the work, the entry points to it rather than repeating it.</p>
   </div>
   <ol class="timeline" role="list">
     <li class="job">
-      <p class="when">Summer 2026</p>
-      <div class="who"><h3>Maruti Suzuki</h3><span class="role">Electrical Engineering Intern, Battery Research / Battery Technology</span><span class="where">India</span></div>
+      <p class="when">Jul to Aug 2026</p>
+      <div class="who"><h3>Maruti Suzuki</h3><span class="role">Electrical Engineering Intern, Battery Research</span><span class="where">Gurugram, India</span></div>
       <div class="what">
         <ul role="list">
-          <li>Automated DC internal resistance (DCIR), hybrid pulse power characterization (HPPC) and capacity-test analysis in Python across 4 battery suppliers and 1.3 million pulse events, cutting analysis time from hours to minutes.</li>
-          <li>Characterized lithium iron phosphate (LFP) cell resistance and power capability across state of charge, temperature and C-rate, comparing variation among cells and suppliers to support EV cell selection.</li>
-          <li>Fitted 1RC, 2RC and 3RC Thevenin equivalent-circuit models to measured pulse data using bounded nonlinear least squares in Python/SciPy, and compared simulated with measured terminal voltage to evaluate model fit for BMS applications.</li>
+          <li>Automated DC internal resistance (DCIR), hybrid pulse power characterization (HPPC) and capacity-test analysis in Python. Processed 1.3 million pulse events from 4 suppliers, cutting analysis time from hours to minutes.</li>
+          <li>Compared lithium iron phosphate (LFP) cell resistance and power capability across state of charge, temperature and C-rate to quantify cell-to-cell variation and guide EV battery selection.</li>
+          <li>Fitted 1RC, 2RC and 3RC equivalent circuit models to measured pulse data using bounded nonlinear least squares in SciPy. Compared simulated and measured terminal voltages to assess model accuracy for battery management systems (BMS).</li>
         </ul>
         <p class="xref">Generalised into the <a href="work/battery-characterization-suite/">Battery Characterization Suite</a>.</p>
-      </div>
-    </li>
-    <li class="job">
-      <p class="when">Feb to May 2026</p>
-      <div class="who"><h3>MCode</h3><span class="role">AI Developer Intern</span><span class="where">India</span></div>
-      <div class="what">
-        <ul role="list">
-          <li>Developed and tested modules within AI agent and automation workflows across four client engagements, connecting LLMs to enterprise data, APIs and operational systems with Claude, n8n, MCP, REST APIs and Python-based services.</li>
-          <li>Built reusable structured-output validation, API error handling, workflow monitoring and test cases to reduce failures from malformed model or external-service responses.</li>
-        </ul>
-        <p class="xref">Engagement-level detail: <a href="work/automation-modules-mcode/">Automation modules at MCode</a>.</p>
       </div>
     </li>
     <li class="job">
@@ -430,8 +449,8 @@
       <div class="who"><h3>Leapedge Aerospace and Defense Technologies</h3><span class="role">Embedded Systems Engineering Intern</span><span class="where">Sohna, India</span></div>
       <div class="what">
         <ul role="list">
-          <li>Assembled and tested MOSFET-switched resistive heater channels for a thermal test fixture and evaluated power-budget and synchronization trade-offs for 4×4 and 8×8 array architectures.</li>
-          <li>Programmed Arduino pulse-width modulation (PWM) firmware to switch heater channels between patterns and used a FLIR thermal camera to compare the resulting patterns with the commanded states.</li>
+          <li>Assembled and tested MOSFET-switched heater channels and evaluated power and synchronization requirements for 4×4 and 8×8 thermal test arrays.</li>
+          <li>Wrote Arduino pulse-width modulation (PWM) firmware to drive individual channels. Compared FLIR thermal images with commanded heating patterns to validate the hardware response.</li>
         </ul>
         <p class="xref">Details: <a href="work/thermal-test-fixture/">Heater-array thermal test fixture</a>.</p>
       </div>
@@ -441,10 +460,21 @@
       <div class="who"><h3>Cardbyte</h3><span class="role">Automation Project Lead Intern</span><span class="where">Gurugram, India</span></div>
       <div class="what">
         <ul role="list">
-          <li>Specified UI test scenarios and debugged data-driven Java/Selenium tests in a TestNG/Maven framework, using reusable Page Object classes across web and mobile application pages.</li>
-          <li>Built a Java/Selenium tool that traversed nested application states and exported an Excel/CSV inventory of controls and locators for test-case development.</li>
+          <li>Specified test scenarios and debugged data-driven Java/Selenium tests in an existing TestNG/Maven framework for web and mobile user interfaces.</li>
+          <li>Built a Java/Selenium tool that discovered controls across nested application states and exported an Excel/CSV inventory of controls and locators for test-case development.</li>
         </ul>
         <p class="xref">The tool is the <a href="work/ui-element-scraper/">UI Element Scraper</a>.</p>
+      </div>
+    </li>
+    <li class="job">
+      <p class="when">Feb to May 2026</p>
+      <div class="who"><h3>MCode</h3><span class="role">AI Developer Intern · additional professional experience</span><span class="where">India</span></div>
+      <div class="what">
+        <ul role="list">
+          <li>Developed and tested modules within AI agent and automation workflows across four client engagements, connecting LLMs to enterprise data, APIs and operational systems using Claude, n8n, MCP, REST APIs and Python-based services.</li>
+          <li>Built reusable structured-output validation, API error handling, workflow monitoring and test cases across agent pipelines to reduce failures from malformed model or external-service responses.</li>
+        </ul>
+        <p class="xref">Engagement-level detail: <a href="work/automation-modules-mcode/">Automation modules at MCode</a>.</p>
       </div>
     </li>
   </ol>
@@ -459,8 +489,8 @@
   <div class="about-grid">
     <div class="about-intro">
       <img class="portrait" src="assets/headshot-400.jpg" srcset="assets/headshot-400.jpg 319w, assets/headshot-800.jpg 639w" sizes="200px" width="319" height="400" alt="Portrait of Paarth Patodia" loading="lazy" decoding="async">
-      <p>I am an electrical engineering undergraduate at UMass Amherst, and my focus is power systems. My most recent project asks how to keep a 1 MW data hall powered and cooled when a utility feed or a piece of equipment fails, and answers it with one-line drawings, sizing schedules, load-flow and fault studies, and an outage simulation.</p>
-      <p>It builds on what came before: at Maruti Suzuki I characterised LFP cells and fitted the equivalent-circuit models a BMS relies on, and at Leapedge I assembled and tested switched heater channels on the bench.</p>
+      <p>I am an electrical engineering undergraduate at UMass Amherst, and my focus is power systems. My most recent project asks how to keep a 1 MW data hall powered and cooled when a utility feed or a piece of equipment fails, and answers it with one-line drawings, sizing schedules, load-flow, fault and protection studies, arc-flash calculations and an outage simulation.</p>
+      <p>It builds on what came before: at Maruti Suzuki I characterised LFP cells and fitted the equivalent-circuit models a BMS relies on, and at Leapedge I assembled and tested switched heater channels on the bench. In ECE 310 this semester I designed, built and measured NMOS amplifiers against their simulations.</p>
       <p>For Summer 2027 I am looking for an internship in power systems, electrical design, or battery and energy storage.</p>
       <div class="edu">
         <h3>Education</h3>
@@ -475,31 +505,31 @@
     <dl class="capabilities">
       <div>
         <dt>Power systems design and analysis</dt>
-        <dd>One-line diagrams in AutoCAD (DWG/DXF); load-flow and IEC 60909 short-circuit studies in pandapower with hand cross-checks; transformer, feeder, breaker and UPS sizing; one-second outage simulation in Python. Applied in the <a href="work/data-hall-power-design/">1 MW data hall design</a>.</dd>
+        <dd>One-line diagrams in AutoCAD (DWG/DXF); load-flow and IEC 60909 short-circuit studies in pandapower with independent per-unit checks; protection coordination and time-current curves; IEEE 1584-2018 arc-flash analysis; transformer, feeder, breaker and UPS sizing; one-second outage simulation in Python. Applied in the <a href="work/data-hall-power-design/">1 MW data hall design</a>.</dd>
+      </div>
+      <div>
+        <dt>Analog and digital design</dt>
+        <dd>MOSFET amplifiers, DC biasing, small-signal gain, op-amp circuits, bandwidth and Bode plots; combinational and sequential logic, finite-state machines, setup/hold timing. Applied in the <a href="#w5-h">NMOS amplifier project</a>.</dd>
+      </div>
+      <div>
+        <dt>Circuit simulation and bench work</dt>
+        <dd>LTspice (DC operating point, AC and transient analysis), ngspice, process-corner analysis. Oscilloscope, digital multimeter, function generator, ADALM2000/Scopy, spectrum and network analysis, THD, gain compression, FLIR thermal imaging, soldering.</dd>
       </div>
       <div>
         <dt>Battery characterization and modelling</dt>
-        <dd>DCIR, HPPC and capacity-test analysis; coulomb-counted SOC; OCV and voltage hysteresis extraction; 1RC to 5RC Thevenin equivalent-circuit parameter identification and model validation. Applied at Maruti Suzuki and in the <a href="work/battery-characterization-suite/">open-source suite</a>.</dd>
+        <dd>DCIR and HPPC characterization, state-of-charge estimation, OCV and hysteresis extraction, equivalent-circuit modelling with nonlinear least squares, RMSE validation. Applied at Maruti Suzuki and in the <a href="work/battery-characterization-suite/">open-source suite</a>.</dd>
       </div>
       <div>
-        <dt>Circuit analysis and bench work</dt>
-        <dd>AC/DC analysis, transient and frequency response, Bode plots, LTspice. Oscilloscope, digital multimeter, function generator, FLIR thermal camera.</dd>
+        <dt>Embedded systems</dt>
+        <dd>Bare-metal C on the ATmega328P with avr-gcc: GPIO, timers, ADC, UART, I²C, PWM. Arduino, ESP32, BeagleBone embedded Linux. Applied in the <a href="work/thermal-test-fixture/">heater-array fixture</a>.</dd>
       </div>
       <div>
-        <dt>Embedded hardware</dt>
-        <dd>Arduino PWM firmware, MOSFET switching, breadboard prototyping, soldering, basic circuit assembly. Applied in the <a href="work/thermal-test-fixture/">heater-array fixture</a>.</dd>
-      </div>
-      <div>
-        <dt>Engineering software</dt>
-        <dd>Python (intermediate): NumPy, SciPy (bounded nonlinear least squares, <code>lfilter</code>), pandas, Matplotlib, Plotly, Streamlit, pandapower, pytest, openpyxl. C/C++, MATLAB.</dd>
+        <dt>Software and tools</dt>
+        <dd>Python (NumPy, SciPy, pandas, Matplotlib, pandapower), C/C++, MATLAB, KiCad, avr-gcc, Git, Excel. Stanford Algorithms Specialization (Coursera).</dd>
       </div>
       <div>
         <dt>Automation</dt>
         <dd>Java, Selenium, TestNG, Maven and the Page Object Model; n8n, MCP, Claude API, REST APIs and webhooks with structured-output validation, retries and exception handling.</dd>
-      </div>
-      <div>
-        <dt>Also</dt>
-        <dd>Git, JSON, HTML/CSS/JavaScript (basic), Excel, Google Sheets, Microsoft Office. Stanford Algorithms Specialization (Coursera).</dd>
       </div>
     </dl>
   </div>
@@ -527,7 +557,7 @@
         <span>LinkedIn<span class="label">linkedin.com/in/paarth-patodia-617a7a30a</span></span></a></li>
       <li><a href="assets/Paarth_Patodia_EE_Resume.pdf" download>
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4v13H7z M14 3.5v4h4 M12 10v7 M9.5 14.5 12 17l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
-        <span>Résumé<span class="label">One page, PDF, 92 KB</span></span></a></li>
+        <span>Résumé<span class="label">One page, PDF, 57 KB</span></span></a></li>
     </ul>
   </div>
 </section>
