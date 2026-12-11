@@ -260,16 +260,20 @@ a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
 .job .xref { margin-top: var(--sp-3); font-size: var(--t-15); color: var(--ink-2); }
 
 /* ---------- About & capabilities ---------- */
-.about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--sp-7); }
-.about-intro { grid-column: 1 / span 5; }
-.about-intro .portrait { display: block; width: 200px; max-width: 60%; height: auto; margin-bottom: var(--sp-5); background: #fff; border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+.about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--sp-7); align-items: start; }
+.about-portrait { grid-column: 1 / span 4; margin: 0; }
+.about-portrait .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+.about-intro { grid-column: 5 / span 8; align-self: center; max-width: 64ch; }
+.about-intro p { font-size: var(--t-17); }
 .about-intro p + p { margin-top: var(--sp-4); }
-.about-intro .edu { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
-.about-intro .edu h3 { font-size: var(--t-17); margin-bottom: var(--sp-3); }
+.about-edu { grid-column: 1 / span 4; }
+.about-edu .edu { padding-top: var(--sp-4); border-top: 1px solid var(--rule); }
+.about-edu .edu h3 { font-size: var(--t-17); margin-bottom: var(--sp-3); }
 .edu-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-2) var(--sp-4); font-size: var(--t-15); }
 .edu-facts dt { font-weight: 600; }
 .edu-facts dd { margin: 0; color: var(--ink-2); }
-.capabilities { grid-column: 7 / span 6; display: grid; gap: var(--sp-5); }
+.capabilities { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--gutter); margin: 0; }
+.capabilities > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .capabilities > div { padding-top: var(--sp-4); border-top: 1px solid var(--rule); }
 .capabilities dt { font-weight: 600; font-size: var(--t-17); }
 .capabilities dd { margin: var(--sp-1) 0 0; color: var(--ink-2); font-size: var(--t-15); line-height: 1.55; }
@@ -517,8 +521,9 @@ details.more .prose { font-size: 1rem; }
   .case-main { grid-column: 1 / -1; }
   .key-result .kr-text { grid-column: 1 / -1; }
   .key-result .kr-table { grid-column: 1 / -1; }
-  .about-intro { grid-column: 1 / span 6; }
-  .capabilities { grid-column: 7 / span 6; }
+  .about-portrait, .about-edu { grid-column: 1 / span 5; }
+  .about-intro, .capabilities { grid-column: 6 / span 7; }
+  .capabilities { grid-template-columns: 1fr; }
   .job .when { grid-column: 1 / span 3; }
   .job .who { grid-column: 4 / span 9; }
   .job .what { grid-column: 4 / span 9; }
@@ -578,7 +583,11 @@ details.more .prose { font-size: 1rem; }
   .job .when, .job .who, .job .what { grid-column: 1 / -1; }
   .job .what { margin-top: var(--sp-2); }
 
-  .about-intro, .capabilities { grid-column: 1 / -1; }
+  .about-portrait, .about-intro, .about-edu, .capabilities { grid-column: 1 / -1; }
+  .about-portrait { justify-self: center; width: min(240px, 70%); }
+  .about-intro { align-self: start; }
+  .about-grid { row-gap: var(--sp-5); }
+  .about-edu { margin-top: var(--sp-3); }
   .contact-copy, .contact-links { grid-column: 1 / -1; }
   .footer-col, .footer-links, .footer-note { grid-column: 1 / -1; }
 
